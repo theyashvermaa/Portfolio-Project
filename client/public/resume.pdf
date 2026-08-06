@@ -1,0 +1,40 @@
+Yash Verma - Full Stack MERN Developer Resume
+New Delhi, India | +91 7065599641 | tyv912005@gmail.com | LinkedIn: yashverma | GitHub: yashverma
+
+PROFESSIONAL SUMMARY
+Computer Science undergraduate who has Architected and Shipped Full-Stack Web Applications using the MERN Stack and Next.js. Led end-to-end development cycles including System Design, REST API Engineering, AI Integration, and real-time feature delivery. Backed by 500+ solved LeetCode Problems, Two Hackathon Deployments, and a solid foundation in Data Structures, Algorithms, and Software Engineering.
+
+TECHNICAL SKILLS
+- Languages: C++, JavaScript, TypeScript
+- Frontend: HTML5, CSS3, Tailwind CSS, React.js, Next.js
+- Backend: Node.js, Express.js, RESTful API Design
+- Database: MongoDB
+- AI & Integrations: OpenAI GPT-4, Google Gemini AI, Cloudinary, Google Maps API
+- Tools & Practices: Git, GitHub, OOP, DBMS, Operating Systems
+
+PROJECTS
+1. FlatSync (React.js, Node.js, Express.js, MongoDB, Gemini AI, Google Maps API, Cloudinary)
+   - Architected a Full-Stack AI-Powered Flatmate-Finder Platform supporting 2 user flows with mode-based UI rendering.
+   - Formulated a Gemini AI-Powered 12-Dimension Lifestyle Compatibility Engine with fallback logic.
+   - Designed 16+ RESTful API endpoints with Mongoose 2dsphere geospatial indexing ($near queries).
+   - Socket.io bidirectional real-time messaging, Cloudinary buffer streaming, and React Context API.
+
+2. TourCraft (Next.js, TypeScript, Tailwind CSS, MongoDB, OpenAI GPT-4)
+   - Developed an AI-Powered Travel Itinerary Platform integrating OpenAI GPT-4.
+   - Engineered JWT Authentication for 200+ users (95% attack reduction) and 10+ RESTful APIs (30% scalability boost).
+   - Framer Motion UI achieving a 35% reduction in bounce rate.
+
+3. CertiChain (Node.js, Express.js, MongoDB, SHA-256, QR Code, JWT, bcrypt)
+   - Issued 500+ Verifiable Digital Certificates across 5 customizable templates (70% creation time cut).
+   - SHA-256 Cryptographic Hashing with real-time tamper detection under 2 seconds.
+   - 4-Layer Security Architecture with bcrypt, JWT, admin-only middleware, and revocation endpoints.
+
+EDUCATION
+KCC Institute of Technology and Management, Greater Noida, India
+B.Tech in Computer Science Engineering (IoT Specialization) | CGPA: 7.9/10 (Aug 2023 - May 2027)
+Coursework: DSA, DBMS, OOP, Operating Systems, Computer Networks, Software Engineering
+
+ACHIEVEMENTS
+- Solved 500+ DSA problems on LeetCode with 80%+ acceptance rate.
+- Completed C++ DSA Supreme 2.0 Batch by Love Babbar.
+- Hackathon deployments at Buildathon 1.0 & HackIndia Spark 4.

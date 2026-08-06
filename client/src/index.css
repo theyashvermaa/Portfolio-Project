@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Global Cursor Override: Hide plain OS mouse pointer on desktop */
+  @media (hover: hover) and (pointer: fine) {
+    html, body, *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
+
+  /* Custom Dark Gold & Crimson Red Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #09090B;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #4A423D;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #002366;
+  }
+}
+
+/* Glassmorphism Classes (Deep Charcoal, Luminous Gold & #002366 Royal Blue Accents) */
+.glass-panel {
+  background: rgba(24, 28, 38, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(42, 52, 71, 0.7);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(24, 28, 38, 0.95);
+  border-color: rgba(37, 99, 235, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(0, 35, 102, 0.5);
+  transform: translateY(-4px);
+}
+
+.glass-pill {
+  background: rgba(42, 52, 71, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(37, 99, 235, 0.4);
+}
+
+/* Text Gradient Utilities (#002366 Royal Blue & Gold) */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #FDF0D5 0%, #F4E2BB 50%, #E6D3A7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-red,
+.text-gradient-purple,
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #60A5FA 0%, #2563EB 50%, #002366 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow Accent Ring (Gold & Royal Blue #002366) */
+.glow-ring {
+  box-shadow: 0 0 25px rgba(253, 240, 213, 0.35);
+}
+
+.red-glow-ring {
+  box-shadow: 0 0 25px rgba(0, 35, 102, 0.6);
+}
+
+/* Cursor Glow Overlay (#002366 Royal Blue Tint) */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(0, 35, 102, 0.08) 45%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+  z-index: 9999;
+}
