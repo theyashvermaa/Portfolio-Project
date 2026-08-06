@@ -1,7 +1,7 @@
 
-# Yash Verma - Recruiter-Focused MERN Stack Portfolio
+# Yash Verma - MERN Stack Portfolio
 
-A **professional, modern, responsive, and recruiter-focused portfolio website** built for **Yash Verma** (Full Stack MERN Developer & Computer Science Undergraduate). Built using the **MERN Stack** (MongoDB, Express.js, React.js, Node.js) styled with **Tailwind CSS** and designed with modern dark glassmorphic aesthetics.
+A **professional, modern, responsive portfolio website** built for **Yash Verma** (Full Stack MERN Developer & Computer Science Undergraduate). Built using the **MERN Stack** (MongoDB, Express.js, React.js, Node.js) styled with **Tailwind CSS** and designed with modern dark glassmorphic aesthetics.
 
 ---
 
