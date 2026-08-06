@@ -18,9 +18,14 @@ function App() {
   const [adminOpen, setAdminOpen] = useState(false);
 
   const handleDownloadResume = () => {
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     const link = document.createElement('a');
     link.href = '/resume.pdf';
     link.download = 'Yash_Verma_Resume.pdf';
+    if (isMobile) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
