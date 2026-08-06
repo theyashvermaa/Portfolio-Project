@@ -171,22 +171,5 @@ CLIENT_URL=http://localhost:5173
 
 ---
 
-## 🌐 Deployment Guide
-
-### Frontend Deployment (Vercel)
-1. Push `client` to GitHub repository.
-2. Import project into Vercel dashboard.
-3. Set root directory to `client`.
-4. Deploy!
-
-### Backend Deployment (Render)
-1. Push `server` to GitHub repository.
-2. Create a new Web Service on Render.
-3. Set root directory to `server`.
-4. Set build command: `npm install` and start command: `node server.js`.
-5. Add Environment Variables (`MONGO_URI`, `JWT_SECRET`, etc.).
-
----
-
 ## 📄 License
 This project is open-source under the [MIT License](LICENSE). Built for **Yash Verma**.
