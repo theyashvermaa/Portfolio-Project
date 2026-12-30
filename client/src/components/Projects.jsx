@@ -1,145 +1,162 @@
 import React, { useState } from 'react';
+import { Github, ExternalLink, Info } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
-import { FolderGit2, ExternalLink, Github, Info, CheckCircle2 } from 'lucide-react';
+import { ProjectsSpaceBg } from './space/SpaceBackgrounds';
+import RotatingEarth, { EARTH_DOME_CLASS } from './space/RotatingEarth';
+import { AstronautThumbsUp } from './space/Astronauts';
+import { FramedHeading, CornerBracketButton, HudFrame, SideArrows, BottomHints } from './space/SpaceHUD';
 
-const Projects = () => {
+const Projects = ({ isOpen, onToggle, enterActive }) => {
   const { projects } = portfolioData;
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [index, setIndex] = useState(0);
   const [activeModalProject, setActiveModalProject] = useState(null);
 
-  const categories = ['All', ...new Set(projects.map(p => p.category))];
+  const project = projects[index];
 
-  const filteredProjects = selectedCategory === 'All'
-    ? projects
-    : projects.filter(p => p.category === selectedCategory);
+  const handlePrev = () => setIndex((prev) => (prev - 1 + projects.length) % projects.length);
+  const handleNext = () => setIndex((prev) => (prev + 1) % projects.length);
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-[#09090B] border-t border-[#4A423D]/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181C26] border border-blue-500/50 text-xs font-mono text-[#FDF0D5]">
-            <FolderGit2 className="w-3.5 h-3.5 text-blue-400" />
-            <span>FEATURED WORK</span>
+    <section
+      id="projects"
+      data-space-section="projects"
+      className="relative min-h-fit sm:min-h-screen w-full overflow-hidden flex flex-col justify-start sm:justify-between gap-4 sm:gap-0 pt-24 sm:pt-28 pb-0"
+    >
+      <ProjectsSpaceBg />
+
+      <SideArrows
+        onPrev={handlePrev}
+        onNext={handleNext}
+        prevLabel="Previous project"
+        nextLabel="Next project"
+      />
+
+      {/* Heading + Current Project Title */}
+      <FramedHeading
+        title="MY PROJECTS"
+        subtitle={
+          <div className="space-y-1.5 px-8">
+            <h3 className="neon-solid-text font-extrabold uppercase text-2xl sm:text-4xl lg:text-[42px] leading-tight">
+              PROJECT {index + 1} : {project.title.toUpperCase()}
+            </h3>
+            <p className="font-mono uppercase tracking-[0.16em] text-[11px] sm:text-xs text-cyan-200/95">
+              {project.category}
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Full-Stack <span className="text-gradient-red">Projects</span>
-          </h2>
-          <p className="text-slate-400 max-w-2xl text-sm sm:text-base">
-            Architected and shipped production-ready web applications with real-time capabilities, AI matching engines, and cryptographic security.
-          </p>
+        }
+      />
+
+      {/* Quick Project Switcher Pills */}
+      <div className="relative z-30 flex flex-wrap justify-center gap-2 px-4 mt-3">
+        {projects.map((p, i) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => setIndex(i)}
+            className={`px-3 py-1 rounded-[2px] text-[10px] sm:text-[11px] font-mono uppercase tracking-wider border transition-all ${
+              i === index
+                ? 'border-cyan-300 bg-cyan-400/20 text-white shadow-[0_0_12px_rgba(34,211,238,0.45)] font-bold'
+                : 'border-[#DDD6FE]/40 bg-[#090E24]/50 text-[#E9D5FF]/80 hover:border-[#DDD6FE] hover:text-white'
+            }`}
+          >
+            {i + 1}. {p.title}
+          </button>
+        ))}
+      </div>
+
+      {/* Earth Stage with Thumbs-Up Astronaut & Open/Close HUD */}
+      <div className="relative sm:flex-1 flex flex-col items-center justify-end mt-2 sm:mt-5">
+        <div className="relative z-20 flex justify-center w-full mb-[-26px] sm:mb-[-30px]">
+          <AstronautThumbsUp className="w-28 h-28 sm:w-32 sm:h-32 translate-y-2 sm:translate-y-3" />
         </div>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                selectedCategory === cat
-                  ? 'bg-gradient-to-r from-[#002366] via-[#1D4ED8] to-[#002366] text-white shadow-lg shadow-blue-950/50'
-                  : 'bg-[#181C26] text-slate-300 hover:text-blue-400 border border-[#2A3447] hover:border-blue-500/50'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        <div className={EARTH_DOME_CLASS}>
+          <div className="relative shrink-0">
+            <RotatingEarth speedSec={32} />
+          </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="glass-panel rounded-3xl border border-[#2A3447] hover:border-blue-500/70 hover:shadow-xl hover:shadow-blue-950/40 transition-all flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5 duration-300"
-            >
-              <div className="p-6 space-y-4">
-                
-                {/* Header */}
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[#181C26] border border-blue-500/50 text-[11px] font-mono text-blue-300 font-bold flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-                    {project.category}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-[#09090B] hover:bg-[#002366] text-slate-400 hover:text-white transition-colors border border-[#2A3447] hover:border-blue-500/60"
-                      title="GitHub Repository"
-                    >
-                      <Github className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-[#09090B] hover:bg-[#002366] text-slate-400 hover:text-white transition-colors border border-[#2A3447] hover:border-blue-500/60"
-                      title="Live Demo"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
+          <div className="absolute inset-0 z-30 flex items-start sm:items-center justify-center px-6 sm:px-14 pt-6 pb-8 overflow-y-auto">
+            {!isOpen ? (
+              <div className="my-auto">
+                <CornerBracketButton onClick={onToggle} label={`Open ${project.title} details`} />
+              </div>
+            ) : (
+              <HudFrame onClose={onToggle} className="max-w-2xl my-auto">
+                {/* GitHub & Live Demo Icons centered like screenshot */}
+                <div className="flex items-center justify-center gap-3 mb-3">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View GitHub Repository"
+                    className="w-9 h-9 rounded-full bg-[#DDD6FE] hover:bg-cyan-300 text-[#12082E] flex items-center justify-center shadow-[0_0_12px_rgba(196,181,253,0.65)] transition-all hover:scale-110"
+                  >
+                    <Github className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open Live Demo"
+                    className="w-9 h-9 rounded-full bg-cyan-300 hover:bg-white text-[#0B122C] flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.65)] transition-all hover:scale-110"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
                 </div>
 
-                {/* Title & Tagline */}
-                <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs text-slate-300 line-clamp-2 font-light leading-relaxed">
-                    {project.tagline}
-                  </p>
-                </div>
+                {/* Tagline */}
+                <p className="text-xs sm:text-sm md:text-[15px] text-[#F5F3FF] leading-relaxed">
+                  {project.tagline}
+                </p>
 
-                {/* Metrics Pill Grid */}
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {project.metrics.map((metric, mIdx) => (
+                {/* Metrics */}
+                <div className="flex flex-wrap justify-center gap-1.5 mt-3.5">
+                  {project.metrics.map((m) => (
                     <span
-                      key={mIdx}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#09090B] border border-blue-500/40 text-[10px] font-mono text-blue-300 font-semibold"
+                      key={m}
+                      className="px-2.5 py-0.5 rounded-[2px] border border-cyan-300/60 bg-cyan-400/10 text-[10px] sm:text-[11px] font-mono text-cyan-200 font-semibold"
                     >
-                      <CheckCircle2 className="w-3 h-3 text-blue-400" />
-                      {metric}
+                      {m}
                     </span>
                   ))}
                 </div>
 
                 {/* Tech Stack Chips */}
-                <div className="pt-2 flex flex-wrap gap-1.5">
-                  {project.techStack.map((tech) => (
+                <div className="flex flex-wrap justify-center gap-1.5 mt-3">
+                  {project.techStack.slice(0, 8).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-medium bg-[#181C26] text-slate-300 border border-[#2A3447]"
+                      className="px-2 py-0.5 rounded-[2px] border border-[#DDD6FE]/35 bg-[#0F0A2E]/50 text-[10px] font-mono text-[#E9D5FF]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-              </div>
-
-              {/* View Details Action Button */}
-              <div className="p-4 bg-[#181C26]/60 border-t border-[#2A3447]">
-                <button
-                  onClick={() => setActiveModalProject(project)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#002366]/40 hover:bg-[#002366] text-white text-xs font-bold border border-blue-500/50 transition-all shadow-md"
-                >
-                  <Info className="w-3.5 h-3.5 text-blue-400 group-hover:text-white" /> View Architecture Details
-                </button>
-              </div>
-
-            </div>
-          ))}
+                {/* Architecture Breakdown Trigger */}
+                <div className="mt-4 pt-3 border-t border-[#DDD6FE]/25 flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModalProject(project)}
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[2px] border border-[#E9D5FF] bg-[#4C1D95]/60 hover:bg-cyan-400/25 hover:border-cyan-300 text-xs font-mono uppercase tracking-wider text-white font-bold transition-all"
+                  >
+                    <Info className="w-3.5 h-3.5 text-cyan-300" />
+                    View Architecture Details
+                  </button>
+                </div>
+              </HudFrame>
+            )}
+          </div>
         </div>
-
       </div>
 
-      {/* Details Modal */}
+      <BottomHints
+        onPressEnter={onToggle}
+        nextSectionId="education"
+        enterActive={enterActive}
+      />
+
       {activeModalProject && (
         <ProjectModal
           project={activeModalProject}

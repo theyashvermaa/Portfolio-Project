@@ -11,7 +11,7 @@ A **professional, modern, responsive portfolio website** built for **Yash Verma*
 - **Categorized Technical Skills**: Interactive filter tabs with animated level bars across Frontend, Backend, Databases, AI Integrations, Languages, and DevOps.
 - **Featured Full-Stack Projects**: Showcases **FlatSync** (AI Flatmate Finder with 12-D Matching & Leaflet Maps), **TourCraft** (GPT-4 Travel Itinerary Platform), and **CertiChain** (SHA-256 Verifiable Certificate Platform) with live links, GitHub repos, and deep architectural modals.
 - **Interactive Timeline**: Highlights hackathon build sprints (Buildathon 1.0, HackIndia Spark 4), competitive coding, and open-source contributions.
-- **Verified Achievements & LeetCode**: Highlights **500+ LeetCode problems solved** (80%+ acceptance rate), Love Babbar C++ DSA Supreme 2.0 Batch certification, and hackathon deployments.
+- **Verified Achievements & LeetCode**: Highlights **550+ LeetCode problems solved** (80%+ acceptance rate), World Rank 1037/42916 in Weekly Contest 522, Code Help (Love Babbar) C++ DSA certification, The Bharat AI Initiative (GUVI-HCL × OpenAI), and hackathon deployments.
 - **Production REST API & MongoDB Integration**: Secured contact form storing messages directly in MongoDB with real-time validation, rate limiting, and toast notifications.
 - **JWT Admin Portal**: Secret login dashboard (`/api/auth/login`) allowing admins to review and delete contact submissions.
 - **Performance & SEO Optimized**: Pre-configured meta tags, Open Graph cards, sitemap.xml, robots.txt, dynamic cursor spotlight, and mobile-first responsive layout.

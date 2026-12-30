@@ -1,7 +1,7 @@
 export const portfolioData = {
   personal: {
     name: "Yash Verma",
-    role: "Full Stack MERN Developer",
+    role: "Full Stack Engineer",
     location: "New Delhi, India",
     phone: "+91 7065599641",
     email: "tyv912005@gmail.com",

@@ -5,6 +5,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #0B061B;
+  }
+
+  body {
+    background-color: #0B061B;
+    color: #F5F3FF;
   }
 
   /* Global Cursor Override: Hide plain OS mouse pointer on desktop */
@@ -14,53 +20,90 @@
     }
   }
 
-  /* Custom Dark Gold & Crimson Red Scrollbar */
+  /* Custom Space Lavender Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090B;
+    background: #0B061B;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #4A423D;
+    background: #3B2073;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #002366;
+    background: #A78BFA;
   }
 }
 
-/* Glassmorphism Classes (Deep Charcoal, Luminous Gold & #002366 Royal Blue Accents) */
+/* Space HUD Glassmorphism */
 .glass-panel {
-  background: rgba(24, 28, 38, 0.85);
+  background: rgba(15, 10, 42, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(42, 52, 71, 0.7);
+  border: 1px solid rgba(196, 181, 253, 0.45);
 }
 
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.space-hud-panel {
+  background: linear-gradient(180deg, rgba(17, 24, 62, 0.62) 0%, rgba(11, 13, 40, 0.76) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(216, 206, 255, 0.85);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.25), inset 0 0 22px rgba(56, 189, 248, 0.08);
 }
 
-.glass-panel-hover:hover {
-  background: rgba(24, 28, 38, 0.95);
-  border-color: rgba(37, 99, 235, 0.7);
-  box-shadow: 0 10px 30px -10px rgba(0, 35, 102, 0.5);
-  transform: translateY(-4px);
+.space-skill-tile {
+  background: rgba(15, 15, 42, 0.34);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(221, 214, 254, 0.78);
+  transition: all 0.22s ease;
 }
 
-.glass-pill {
-  background: rgba(42, 52, 71, 0.4);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(37, 99, 235, 0.4);
+.space-skill-tile:hover {
+  background: rgba(46, 26, 99, 0.68);
+  border-color: #67E8F9;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.45), inset 0 0 12px rgba(167, 139, 250, 0.22);
+  transform: translateY(-2px);
 }
 
-/* Text Gradient Utilities (#002366 Royal Blue & Gold) */
+/* Outlined Neon Sci-Fi Headings */
+.neon-outline-text {
+  font-family: 'Orbitron', sans-serif;
+  color: rgba(245, 243, 255, 0.08);
+  -webkit-text-stroke: 1.8px #E9D5FF;
+  text-shadow:
+    0 0 10px rgba(192, 132, 252, 0.75),
+    0 0 24px rgba(139, 92, 246, 0.55);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .neon-outline-text {
+    -webkit-text-stroke: 1.25px #E9D5FF;
+  }
+}
+
+.neon-solid-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: #FFFFFF;
+  text-shadow: 0 0 18px rgba(196, 181, 253, 0.65), 0 0 6px rgba(129, 140, 248, 0.55);
+  letter-spacing: 0.05em;
+}
+
+.neon-bar {
+  height: 6px;
+  border: 1.5px solid rgba(221, 214, 254, 0.85);
+  background: rgba(167, 139, 250, 0.08);
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.45);
+}
+
+/* Text Gradients */
 .text-gradient-gold {
-  background: linear-gradient(135deg, #FDF0D5 0%, #F4E2BB 50%, #E6D3A7 100%);
+  background: linear-gradient(135deg, #F5F3FF 0%, #C4B5FD 50%, #67E8F9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -68,29 +111,93 @@
 .text-gradient-red,
 .text-gradient-purple,
 .text-gradient-cyan {
-  background: linear-gradient(135deg, #60A5FA 0%, #2563EB 50%, #002366 100%);
+  background: linear-gradient(135deg, #E9D5FF 0%, #A78BFA 45%, #38BDF8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Glow Accent Ring (Gold & Royal Blue #002366) */
-.glow-ring {
-  box-shadow: 0 0 25px rgba(253, 240, 213, 0.35);
+/* Rotating 3D Stylized Earth */
+@keyframes earthRotate {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-.red-glow-ring {
-  box-shadow: 0 0 25px rgba(0, 35, 102, 0.6);
+.earth-map-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  animation: earthRotate 32s linear infinite;
+  will-change: transform;
 }
 
-/* Cursor Glow Overlay (#002366 Royal Blue Tint) */
-.cursor-glow {
-  pointer-events: none;
-  position: fixed;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(0, 35, 102, 0.08) 45%, transparent 70%);
-  transform: translate(-50%, -50%);
-  transition: width 0.3s, height 0.3s;
-  z-index: 9999;
+.earth-clouds-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  animation: earthRotate 46s linear infinite;
+  will-change: transform;
+}
+
+.earth-sphere {
+  background: radial-gradient(circle at 32% 28%, #38BDF8 0%, #1D6FF2 45%, #1640B0 78%, #0E1C64 100%);
+  box-shadow:
+    0 0 42px rgba(56, 189, 248, 0.65),
+    0 0 110px rgba(34, 211, 238, 0.42),
+    0 -14px 55px rgba(103, 232, 249, 0.32);
+}
+
+.earth-shading {
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(224, 242, 254, 0.28) 0%,
+    rgba(56, 189, 248, 0.04) 40%,
+    rgba(9, 10, 46, 0.38) 72%,
+    rgba(6, 4, 28, 0.72) 100%
+  );
+  box-shadow:
+    inset 0 14px 36px rgba(186, 230, 253, 0.55),
+    inset -28px -20px 64px rgba(8, 12, 52, 0.72);
+}
+
+/* Space Atmosphere Animations */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.star-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+@keyframes astroFloat {
+  0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+  50% { transform: translateY(-6px) rotate(0.8deg); }
+}
+
+.astro-float {
+  animation: astroFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes shootingStar {
+  0% { transform: translate(0, 0) scaleX(0.4); opacity: 0; }
+  8% { opacity: 0.95; }
+  38% { transform: translate(-220px, 130px) scaleX(1.1); opacity: 0; }
+  100% { transform: translate(-220px, 130px) scaleX(1.1); opacity: 0; }
+}
+
+.shooting-star {
+  animation: shootingStar 7s ease-out infinite;
+}
+
+@keyframes hudOpen {
+  0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.hud-open {
+  animation: hudOpen 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

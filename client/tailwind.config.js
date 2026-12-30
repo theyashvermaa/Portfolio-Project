@@ -34,7 +34,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Outfit', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        display: ['Orbitron', 'sans-serif'],
+        condensed: ['"Barlow Condensed"', 'sans-serif'],
         mono: ['Fira Code', 'monospace']
       },
       animation: {

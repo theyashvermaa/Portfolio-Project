@@ -1,171 +1,155 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Download } from 'lucide-react';
-import tyvOuterCircle from '../assets/TYV_Outer_Circle.png';
-import tyvInnerLetters from '../assets/TYV_Inner_Letters.png';
 
 const Navbar = ({ onDownloadResume }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [pastHome, setPastHome] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Achievements', href: '#achievements' },
-    { name: 'Contact', href: '#contact' },
-  ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      const sections = navLinks.map(link => link.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
-
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 30);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? 'bg-[#09090B]/90 backdrop-blur-md border-b border-[#4A423D]/60 py-3 shadow-lg shadow-black/60'
-          : 'bg-transparent py-5'
-        }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#hero"
-            className="flex items-center gap-2.5 group cursor-pointer focus:outline-none"
-          >
-            <div className="relative w-10 h-10 rounded-xl bg-[#09090B] border border-blue-500/50 p-1 shadow-lg shadow-blue-950/40 group-hover:shadow-blue-600/60 transition-all overflow-hidden flex items-center justify-center">
-              {/* Outer Ring rotating on hover */}
-              <img
-                src={tyvOuterCircle}
-                alt="TYV Outer Ring"
-                className="w-full h-full object-contain group-hover:animate-spin-slow transition-transform"
-              />
-              {/* Inner Letters pulsing */}
-              <img
-                src={tyvInnerLetters}
-                alt="TYV Inner Letters"
-                className="absolute inset-0 m-auto w-6 h-6 object-contain filter drop-shadow-[0_0_8px_rgba(37,99,235,0.8)] group-hover:scale-110 transition-transform"
-              />
-            </div>
-            <div className="flex items-center gap-2.5">
-              <div className="flex flex-col">
-                <span className="font-bold text-lg text-white tracking-tight leading-none group-hover:text-blue-400 transition-colors">
-                  Yash Verma
-                </span>
-                <span className="text-[10px] text-blue-400 font-mono tracking-wider font-semibold">
-                  FULL STACK ENGINEER
-                </span>
-              </div>
+  // Show "Open to Work" in navbar only after scrolling past the Hero (#home) section
+  useEffect(() => {
+    const homeEl = document.getElementById('home');
+    if (!homeEl) return;
 
-              {/* Dynamic Emerald Green 'Open To Work' Badge when scrolled past Hero status */}
-              {scrolled && (
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full bg-[#181C26]/90 border border-emerald-500/70 text-[9px] sm:text-[10px] font-mono text-emerald-400 font-bold backdrop-blur-md shadow-md shadow-emerald-950/50 animate-fade-in whitespace-nowrap">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                  </span>
-                  <span>Open To Work</span>
-                </div>
-              )}
-            </div>
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setPastHome(!entry.isIntersecting);
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(homeEl);
+    return () => observer.disconnect();
+  }, []);
+
+  const navLinks = [
+    { name: 'SKILLS', href: '#skills' },
+    { name: 'PROJECTS', href: '#projects' },
+    { name: 'EDUCATION', href: '#education' },
+    { name: 'ACHIEVEMENTS', href: '#achievements' },
+  ];
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#0B061B]/80 backdrop-blur-md border-b border-[#C4B5FD]/25 py-1.5 shadow-[0_8px_32px_rgba(11,6,27,0.65)]'
+          : 'bg-transparent py-2 sm:py-2.5'
+      }`}
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-7 flex items-center justify-between">
+        {/* Left Group: Brand Emblem + Scroll-Revealed Status Beacon (on right of logo) */}
+        <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <a href="#home" className="flex items-center group shrink-0" aria-label="Home">
+            <img
+              src="/favicon.png"
+              alt="TYV"
+              className="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_0_12px_rgba(167,139,250,0.55)] transition-transform duration-200 group-hover:scale-105"
+            />
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-[#181C26]/80 p-1.5 rounded-full border border-[#2A3447]/80 backdrop-blur-md">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${isActive
-                      ? 'bg-gradient-to-r from-[#002366] via-[#1D4ED8] to-[#002366] text-white shadow-md shadow-blue-950/50'
-                      : 'text-slate-300 hover:text-blue-400 hover:bg-[#2A3447]/40'
-                    }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
-          </nav>
+          <a
+            href="#contact"
+            className={`group relative inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-[2px] border border-emerald-400/75 bg-[#06241B]/80 hover:bg-[#0B3B2B]/90 backdrop-blur-sm shadow-[0_0_12px_rgba(52,211,153,0.3)] hover:shadow-[0_0_18px_rgba(52,211,153,0.55)] transition-all duration-300 ${
+              pastHome
+                ? 'opacity-100 translate-x-0 scale-100'
+                : 'opacity-0 -translate-x-3 scale-95 pointer-events-none'
+            }`}
+            tabIndex={pastHome ? 0 : -1}
+            aria-hidden={!pastHome}
+            title="Available for opportunities — Contact me"
+          >
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_6px_#34D399]" />
+            </span>
+            <span className="font-mono font-semibold uppercase tracking-[0.12em] text-[9px] sm:text-[10px] text-emerald-300 group-hover:text-emerald-200 whitespace-nowrap">
+              Open to Work
+            </span>
+          </a>
+        </div>
 
-          {/* Action Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
-            <button
-              onClick={onDownloadResume}
-              className="flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl bg-[#181C26] hover:bg-[#002366] text-slate-200 hover:text-white border border-[#2A3447] hover:border-blue-500/60 transition-all shadow-sm"
-              title="Download Yash Verma's Resume"
+        {/* Minimal Desktop Navigation */}
+        <div className="hidden md:flex items-center gap-6">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="font-condensed font-bold uppercase tracking-[0.12em] text-sm text-[#E9D5FF]/85 hover:text-cyan-300 transition-colors"
             >
-              <Download className="w-3.5 h-3.5 text-blue-400 group-hover:text-white" />
-              Resume
-            </button>
-          </div>
+              {link.name}
+            </a>
+          ))}
 
-          {/* Mobile Menu Toggle */}
-          <div className="lg:hidden flex items-center gap-2">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl bg-[#181C26] border border-[#2A3447] text-slate-300 hover:text-blue-400 focus:outline-none"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onDownloadResume}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[#C4B5FD]/60 bg-[#1B0D44]/40 hover:bg-[#2E1065]/80 hover:border-cyan-300 font-condensed font-bold uppercase tracking-[0.12em] text-xs text-[#F5F3FF] transition-all"
+          >
+            <Download className="w-3.5 h-3.5 text-cyan-300" />
+            <span>Resume</span>
+          </button>
+
+          <a
+            href="#contact"
+            className="font-condensed font-extrabold uppercase tracking-[0.1em] text-lg text-white hover:text-cyan-300 transition-colors drop-shadow-[0_0_12px_rgba(196,181,253,0.6)]"
+          >
+            CONTACT ME
+          </a>
+        </div>
+
+        {/* Mobile Quick Action */}
+        <div className="md:hidden flex items-center gap-3">
+          <a
+            href="#contact"
+            className="font-condensed font-extrabold uppercase tracking-[0.1em] text-base text-white"
+          >
+            CONTACT ME
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-sm border border-[#C4B5FD]/50 bg-[#140A2E]/70 text-[#E9D5FF]"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Nav Drawer */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#09090B]/95 border-b border-[#2A3447] backdrop-blur-xl px-4 pt-3 pb-6 animate-fade-in">
-          <div className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-blue-400 hover:bg-[#181C26] transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-            <div className="pt-2 border-t border-[#2A3447] flex items-center gap-3">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onDownloadResume();
-                }}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-[#002366] via-[#1D4ED8] to-[#002366] text-white font-extrabold text-xs shadow-lg shadow-blue-950/50"
-              >
-                <Download className="w-4 h-4" /> Download Resume
-              </button>
-            </div>
-          </div>
+        <div className="md:hidden bg-[#0E0726]/95 backdrop-blur-lg border-b border-[#C4B5FD]/30 px-6 py-4 space-y-2.5 hud-open">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-2 font-condensed font-bold uppercase tracking-[0.14em] text-base text-[#E9D5FF] hover:text-cyan-300 border-b border-[#C4B5FD]/15"
+            >
+              {link.name}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              onDownloadResume();
+              setMobileMenuOpen(false);
+            }}
+            className="w-full mt-2 inline-flex items-center justify-center gap-2 py-2.5 border border-[#C4B5FD]/70 bg-[#2E1065]/60 font-condensed font-bold uppercase tracking-[0.14em] text-sm text-white"
+          >
+            <Download className="w-4 h-4 text-cyan-300" />
+            Download Resume
+          </button>
         </div>
       )}
-    </header>
+    </nav>
   );
 };
 

@@ -1,84 +1,103 @@
 import React from 'react';
+import { GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { Briefcase, Trophy, Code2, GitCommit, Calendar } from 'lucide-react';
+import { ExperienceSpaceBg } from './space/SpaceBackgrounds';
+import RotatingEarth, { EARTH_DOME_CLASS } from './space/RotatingEarth';
+import { AstronautDab } from './space/Astronauts';
+import { FramedHeading, CornerBracketButton, HudFrame, BottomHints } from './space/SpaceHUD';
 
-const Experience = () => {
-  const { experience } = portfolioData;
-
-  const typeIcons = {
-    'Hackathon': <Trophy className="w-4 h-4 text-blue-400" />,
-    'Activity': <Code2 className="w-4 h-4 text-blue-400" />,
-    'Open Source': <GitCommit className="w-4 h-4 text-blue-400" />
-  };
+const Experience = ({ isOpen, onToggle, enterActive }) => {
+  const { education } = portfolioData;
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-[#09090B] border-t border-[#2A3447]/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181C26] border border-blue-500/50 text-xs font-mono text-[#FDF0D5]">
-            <Briefcase className="w-3.5 h-3.5 text-blue-400" />
-            <span>PRACTICAL EXPERIENCES</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Experience & <span className="text-gradient-red">Hackathons</span>
-          </h2>
-          <p className="text-slate-400 max-w-2xl text-sm sm:text-base">
-            Hands-on hackathon build sprints, competitive coding, and software engineering.
-          </p>
-        </div>
+    <section
+      id="education"
+      data-space-section="education"
+      className="relative min-h-fit sm:min-h-screen w-full overflow-hidden flex flex-col justify-start sm:justify-between gap-6 sm:gap-0 pt-24 sm:pt-28 pb-0"
+    >
+      <ExperienceSpaceBg />
 
-        {/* Timeline Layout */}
-        <div className="max-w-4xl mx-auto relative pl-6 sm:pl-8 border-l border-[#2A3447] space-y-12">
-          {experience.map((item, idx) => (
-            <div key={idx} className="relative group">
-              
-              {/* Timeline Marker */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#09090B] border-2 border-blue-500 flex items-center justify-center shadow-lg shadow-blue-950/40 group-hover:scale-110 transition-transform">
-                {typeIcons[item.type] || <Briefcase className="w-3.5 h-3.5 text-blue-400" />}
-              </div>
-
-              {/* Experience Card */}
-              <div className="glass-panel p-6 rounded-3xl border border-[#2A3447] hover:border-blue-500/70 hover:shadow-xl hover:shadow-blue-950/40 transition-all space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                      {item.role}
-                    </h3>
-                    <p className="text-xs font-mono text-blue-400 font-semibold">
-                      {item.organization}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#181C26] border border-blue-500/40 text-xs font-mono text-blue-300 flex items-center gap-1.5 font-semibold">
-                      <Calendar className="w-3 h-3 text-blue-400" /> {item.period}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                  {item.description}
-                </p>
-
-                {/* Bullets */}
-                <div className="space-y-2 pt-2">
-                  {item.bullets.map((b, bIdx) => (
-                    <div key={bIdx} className="flex items-start gap-2 text-xs text-slate-300">
-                      <span className="text-blue-400 font-bold font-mono mt-0.5">•</span>
-                      <span className="font-light">{b}</span>
-                    </div>
-                  ))}
-                </div>
-
-              </div>
-
+      {/* Heading + Education Title */}
+      <FramedHeading
+        title="MY EDUCATION"
+        subtitle={
+          <div className="space-y-1.5 px-6">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-[2px] border border-[#DDD6FE]/50 bg-[#1B0D44]/55 text-[10px] font-mono uppercase tracking-[0.16em] text-cyan-200 mb-1">
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>UNDERGRADUATE DEGREE</span>
             </div>
-          ))}
+            <h3 className="neon-solid-text font-extrabold uppercase text-2xl sm:text-4xl lg:text-[42px] leading-tight">
+              {education.institution.toUpperCase()}
+            </h3>
+            <p className="font-condensed font-bold uppercase tracking-[0.1em] text-sm sm:text-lg text-[#F5F3FF]/95">
+              {education.period} • CGPA: {education.cgpa}
+            </p>
+          </div>
+        }
+      />
+
+      {/* Earth Stage with Dabbing Astronaut & Open/Close HUD */}
+      <div className="relative sm:flex-1 flex flex-col items-center justify-end mt-2 sm:mt-5">
+        <div className="relative z-20 flex justify-center w-full mb-[-26px] sm:mb-[-30px]">
+          <AstronautDab className="w-24 h-24 sm:w-28 sm:h-28 translate-y-2 sm:translate-y-3" />
         </div>
 
+        <div className={EARTH_DOME_CLASS}>
+          <div className="relative shrink-0">
+            <RotatingEarth speedSec={36} />
+          </div>
+
+          <div className="absolute inset-0 z-30 flex items-start sm:items-center justify-center px-6 sm:px-14 pt-6 pb-8 overflow-y-auto">
+            {!isOpen ? (
+              <div className="my-auto">
+                <CornerBracketButton onClick={onToggle} label="Open education details" />
+              </div>
+            ) : (
+              <HudFrame onClose={onToggle} className="max-w-2xl my-auto">
+                <h4 className="font-condensed font-bold uppercase tracking-wide text-xl sm:text-2xl text-white">
+                  {education.degree}
+                </h4>
+
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 mt-2 text-xs font-mono text-[#DDD6FE]">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-cyan-300" /> {education.location}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 text-cyan-300" /> {education.period}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-[2px] border border-cyan-300/60 bg-cyan-400/10 text-cyan-200 font-bold">
+                    CGPA: {education.cgpa}
+                  </span>
+                </div>
+
+                {education.coursework && education.coursework.length > 0 && (
+                  <div className="mt-4 pt-3.5 border-t border-[#DDD6FE]/25">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-200 mb-2.5">
+                      Relevant Coursework
+                    </div>
+                    <div className="flex flex-wrap justify-center gap-1.5">
+                      {education.coursework.map((course) => (
+                        <span
+                          key={course}
+                          className="px-2.5 py-1 rounded-[2px] border border-[#DDD6FE]/50 bg-[#0F0A2E]/55 text-[11px] font-mono text-[#F5F3FF]"
+                        >
+                          {course}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </HudFrame>
+            )}
+          </div>
+        </div>
       </div>
+
+      <BottomHints
+        onPressEnter={onToggle}
+        nextSectionId="achievements"
+        enterActive={enterActive}
+      />
     </section>
   );
 };

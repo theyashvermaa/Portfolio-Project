@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { Mail, Phone, MapPin, Send, Loader2, MessageSquare } from 'lucide-react';
+import { ContactSpaceBg } from './space/SpaceBackgrounds';
+import { FramedHeading } from './space/SpaceHUD';
 
 const Contact = ({ onShowToast }) => {
   const { personal } = portfolioData;
@@ -114,173 +116,169 @@ const Contact = ({ onShowToast }) => {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-[#09090B] border-t border-[#4A423D]/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center space-y-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181C26] border border-blue-500/60 text-xs font-mono text-[#FDF0D5] shadow-sm shadow-blue-950/40">
-            <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
-            <span>LET'S CONNECT</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Get In <span className="text-gradient-red">Touch</span>
-          </h2>
-          <p className="text-slate-400 max-w-2xl text-sm sm:text-base">
-            Have a project in mind, a job opportunity, or want to discuss technical ideas? Drop a message below!
-          </p>
-        </div>
+    <section
+      id="contact"
+      data-space-section="contact"
+      className="relative py-24 sm:py-28 overflow-hidden border-t border-[#C4B5FD]/20"
+    >
+      <ContactSpaceBg />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 space-y-12">
+        <FramedHeading
+          title="CONTACT ME"
+          subtitle={
+            <p className="neon-solid-text font-extrabold uppercase text-base sm:text-xl tracking-[0.08em]">
+              SEND A TRANSMISSION FROM YOUR CORNER OF THE GALAXY
+            </p>
+          }
+          compact
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left Info Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="glass-panel p-8 rounded-3xl border border-[#2A3447] hover:border-blue-500/50 transition-colors space-y-6">
-              <h3 className="text-xl font-bold text-white">Contact Information</h3>
-              <p className="text-xs text-slate-300 font-light leading-relaxed">
-                Reach out directly via email, phone, or LinkedIn. Messages sent via the form are securely delivered and answered promptly.
-              </p>
+          <div className="lg:col-span-5">
+            <div className="space-hud-panel rounded-[2px] p-6 sm:p-7 space-y-5">
+              <div>
+                <h3 className="font-condensed font-bold uppercase tracking-[0.1em] text-2xl text-white">
+                  Direct Channels
+                </h3>
+                <p className="text-xs text-[#DDD6FE]/85 leading-relaxed mt-1">
+                  Have a role, project, or collaboration in mind? Reach out directly or transmit a message using the form.
+                </p>
+              </div>
 
-              <div className="space-y-4 pt-2">
+              <div className="space-y-3">
                 <a
                   href={`mailto:${personal.email}`}
-                  className="p-4 rounded-2xl bg-[#09090B] border border-[#2A3447] hover:border-blue-500/60 transition-colors flex items-center gap-4 group"
+                  className="p-3.5 rounded-[2px] bg-[#0B061B]/65 border border-[#DDD6FE]/35 hover:border-cyan-300 transition-colors flex items-center gap-3.5 group"
                 >
-                  <div className="p-3 rounded-xl bg-[#181C26] text-[#FDF0D5] border border-[#2A3447] group-hover:border-blue-500/50 group-hover:text-blue-400 group-hover:scale-110 transition-all">
-                    <Mail className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-[2px] bg-[#2E1065]/70 border border-[#DDD6FE]/45 flex items-center justify-center text-cyan-300 shrink-0">
+                    <Mail className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono text-slate-400">EMAIL ADDRESS</div>
-                    <div className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono text-[#DDD6FE]/70 uppercase tracking-wider">Email</div>
+                    <div className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors truncate">
                       {personal.email}
                     </div>
                   </div>
                 </a>
 
                 <a
-                  href={`tel:${personal.phone}`}
-                  className="p-4 rounded-2xl bg-[#09090B] border border-[#2A3447] hover:border-blue-500/60 transition-colors flex items-center gap-4 group"
+                  href={`tel:${personal.phone.replace(/\s+/g, '')}`}
+                  className="p-3.5 rounded-[2px] bg-[#0B061B]/65 border border-[#DDD6FE]/35 hover:border-cyan-300 transition-colors flex items-center gap-3.5 group"
                 >
-                  <div className="p-3 rounded-xl bg-[#181C26] text-[#FDF0D5] border border-[#2A3447] group-hover:border-blue-500/50 group-hover:text-blue-400 group-hover:scale-110 transition-all">
-                    <Phone className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-[2px] bg-[#2E1065]/70 border border-[#DDD6FE]/45 flex items-center justify-center text-cyan-300 shrink-0">
+                    <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-slate-400">PHONE / WHATSAPP</div>
-                    <div className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">
+                    <div className="text-[10px] font-mono text-[#DDD6FE]/70 uppercase tracking-wider">Phone</div>
+                    <div className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors">
                       {personal.phone}
                     </div>
                   </div>
                 </a>
 
-                <div className="p-4 rounded-2xl bg-[#09090B] border border-[#2A3447] flex items-center gap-4">
-                  <div className="p-3 rounded-xl bg-[#181C26] text-blue-400 border border-[#2A3447]">
-                    <MapPin className="w-5 h-5" />
+                <div className="p-3.5 rounded-[2px] bg-[#0B061B]/65 border border-[#DDD6FE]/35 flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-[2px] bg-[#2E1065]/70 border border-[#DDD6FE]/45 flex items-center justify-center text-cyan-300 shrink-0">
+                    <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-slate-400">LOCATION</div>
-                    <div className="text-sm font-semibold text-white">
-                      {personal.location}
-                    </div>
+                    <div className="text-[10px] font-mono text-[#DDD6FE]/70 uppercase tracking-wider">Base</div>
+                    <div className="text-sm font-semibold text-white">{personal.location}</div>
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="glass-panel p-8 rounded-3xl border border-[#2A3447] hover:border-blue-500/50 transition-colors space-y-6">
-              <h3 className="text-xl font-bold text-white">
-                Send a Message
-              </h3>
+            <div className="relative">
+              <span className="pointer-events-none absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-[#E9D5FF]" />
+              <span className="pointer-events-none absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-[#E9D5FF]" />
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  
-                  {/* Name Input */}
+              <div className="space-hud-panel rounded-[2px] p-6 sm:p-7 space-y-5">
+                <h3 className="font-condensed font-bold uppercase tracking-[0.1em] text-2xl text-white">
+                  Send a Message
+                </h3>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-mono uppercase tracking-wider text-[#DDD6FE]">Your Name *</label>
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your full name"
+                        className="w-full px-3.5 py-2.5 rounded-[2px] bg-[#0B061B]/75 border border-[#DDD6FE]/40 text-white placeholder-[#C4B5FD]/40 text-sm focus:outline-none focus:border-cyan-300 transition-colors"
+                        required
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-mono uppercase tracking-wider text-[#DDD6FE]">Your Email *</label>
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="you@example.com"
+                        className="w-full px-3.5 py-2.5 rounded-[2px] bg-[#0B061B]/75 border border-[#DDD6FE]/40 text-white placeholder-[#C4B5FD]/40 text-sm focus:outline-none focus:border-cyan-300 transition-colors"
+                        required
+                      />
+                    </div>
+                  </div>
+
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-300 font-medium">Your Name *</label>
+                    <label className="text-[11px] font-mono uppercase tracking-wider text-[#DDD6FE]">Subject *</label>
                     <input
                       type="text"
-                      name="name"
-                      value={formData.name}
+                      name="subject"
+                      value={formData.subject}
                       onChange={handleChange}
-                      placeholder="Your full name"
-                      className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                      placeholder="What is this regarding?"
+                      className="w-full px-3.5 py-2.5 rounded-[2px] bg-[#0B061B]/75 border border-[#DDD6FE]/40 text-white placeholder-[#C4B5FD]/40 text-sm focus:outline-none focus:border-cyan-300 transition-colors"
                       required
                     />
                   </div>
 
-                  {/* Email Input */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-300 font-medium">Your Email *</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
+                    <label className="text-[11px] font-mono uppercase tracking-wider text-[#DDD6FE]">Message *</label>
+                    <textarea
+                      name="message"
+                      rows="5"
+                      value={formData.message}
                       onChange={handleChange}
-                      placeholder="you@example.com"
-                      className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                      placeholder="Write your message here..."
+                      className="w-full px-3.5 py-2.5 rounded-[2px] bg-[#0B061B]/75 border border-[#DDD6FE]/40 text-white placeholder-[#C4B5FD]/40 text-sm focus:outline-none focus:border-cyan-300 transition-colors resize-none"
                       required
                     />
                   </div>
 
-                </div>
-
-                {/* Subject Input */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-slate-300 font-medium">Subject *</label>
-                  <input
-                    type="text"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="What is this regarding?"
-                    className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                    required
-                  />
-                </div>
-
-                {/* Message Input */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-slate-300 font-medium">Message *</label>
-                  <textarea
-                    name="message"
-                    rows="5"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Write your message here..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
-                    required
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#002366] via-[#1D4ED8] to-[#002366] text-white font-extrabold text-sm shadow-xl shadow-blue-950/60 hover:shadow-blue-600/80 hover:scale-[1.01] transition-all disabled:opacity-50"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Message to Yash</span>
-                    </>
-                  )}
-                </button>
-
-              </form>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-[2px] border border-cyan-300/80 bg-[#4C1D95]/75 hover:bg-cyan-400/25 text-white font-condensed font-bold uppercase tracking-[0.14em] text-base shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_24px_rgba(34,211,238,0.45)] transition-all disabled:opacity-50"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Transmitting...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4 text-cyan-300" />
+                        <span>Send Message</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );
