@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { ContactSpaceBg } from './space/SpaceBackgrounds';
 import { FramedHeading } from './space/SpaceHUD';
+import ScrollPopOut from './space/ScrollPopOut';
 
 const Contact = ({ onShowToast }) => {
   const { personal } = portfolioData;
@@ -136,7 +137,7 @@ const Contact = ({ onShowToast }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left Info Cards */}
-          <div className="lg:col-span-5">
+          <ScrollPopOut delay={0} className="lg:col-span-5">
             <div className="space-hud-panel rounded-[2px] p-6 sm:p-7 space-y-5">
               <div>
                 <h3 className="font-condensed font-bold uppercase tracking-[0.1em] text-2xl text-white">
@@ -189,10 +190,10 @@ const Contact = ({ onShowToast }) => {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollPopOut>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7">
+          <ScrollPopOut delay={140} className="lg:col-span-7">
             <div className="relative">
               <span className="pointer-events-none absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-[#E9D5FF]" />
               <span className="pointer-events-none absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-[#E9D5FF]" />
@@ -277,7 +278,7 @@ const Contact = ({ onShowToast }) => {
                 </form>
               </div>
             </div>
-          </div>
+          </ScrollPopOut>
         </div>
       </div>
     </section>

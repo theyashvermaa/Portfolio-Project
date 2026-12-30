@@ -201,3 +201,17 @@
 .hud-open {
   animation: hudOpen 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* Scroll-scrubbed 3D "pop out of screen" reveal for Achievements & Contact cards */
+.pop-out-card {
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-out-card {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
