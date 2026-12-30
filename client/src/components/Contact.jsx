@@ -206,7 +206,7 @@ const Contact = ({ onShowToast }) => {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="e.g. Ajay Kumar (Engineering Manager)"
+                      placeholder="Your full name"
                       className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
                       required
                     />
@@ -220,7 +220,7 @@ const Contact = ({ onShowToast }) => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="ajay.kumar@techcorp.com"
+                      placeholder="you@example.com"
                       className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
                       required
                     />
@@ -236,7 +236,7 @@ const Contact = ({ onShowToast }) => {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="e.g. Full-Stack Engineer Opportunity"
+                    placeholder="What is this regarding?"
                     className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
                     required
                   />
@@ -250,7 +250,7 @@ const Contact = ({ onShowToast }) => {
                     rows="5"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Hi Yash, I explored your portfolio and was impressed by your MERN projects and problem-solving background. We would love to discuss a developer role..."
+                    placeholder="Write your message here..."
                     className="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-[#2A3447] text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
                     required
                   />

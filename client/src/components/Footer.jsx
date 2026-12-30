@@ -62,7 +62,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-[#181C26] hover:bg-[#002366] text-slate-300 hover:text-white border border-[#2A3447] hover:border-blue-500/60 transition-colors"
-              title="LeetCode (500+ Solved)"
+              title="LeetCode (550+ Solved)"
             >
               <LeetCodeIcon className="w-4 h-4" />
             </a>

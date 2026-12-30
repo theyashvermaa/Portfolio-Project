@@ -48,6 +48,24 @@ const Education = () => {
               </div>
             </div>
 
+            {education.coursework?.length > 0 && (
+              <div className="pt-5 border-t border-[#2A3447] space-y-3">
+                <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+                  Relevant Coursework
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {education.coursework.map((course) => (
+                    <span
+                      key={course}
+                      className="px-3 py-1 rounded-full bg-[#09090B] border border-[#2A3447] text-xs font-mono text-slate-200"
+                    >
+                      {course}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
           </div>
         </div>
 

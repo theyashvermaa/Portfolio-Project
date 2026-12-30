@@ -8,7 +8,7 @@ const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeModalProject, setActiveModalProject] = useState(null);
 
-  const categories = ['All', 'Full Stack / AI', 'Security / Full Stack'];
+  const categories = ['All', ...new Set(projects.map(p => p.category))];
 
   const filteredProjects = selectedCategory === 'All'
     ? projects
@@ -33,7 +33,7 @@ const Projects = () => {
         </div>
 
         {/* Category Filters */}
-        <div className="flex justify-center gap-2 mb-12">
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
           {categories.map((cat) => (
             <button
               key={cat}

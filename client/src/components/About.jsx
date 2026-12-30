@@ -9,7 +9,7 @@ const About = () => {
     { title: "Degree", value: "B.Tech CSE (IoT Specialization)" },
     { title: "Institution", value: "KCCITM, Greater Noida" },
     { title: "CGPA", value: "7.9 / 10" },
-    { title: "LeetCode", value: "500+ Solved (80%+ Acceptance)" },
+    { title: "LeetCode", value: "550+ Solved (80%+ Acceptance)" },
     { title: "Primary Stack", value: "MERN Stack (MongoDB, Express, React, Node)" },
     { title: "AI Integrations", value: "OpenAI GPT-4 & Google Gemini AI" }
   ];

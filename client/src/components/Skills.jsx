@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { Cpu, Server, Database, Sparkles, Terminal, Wrench, Layers, CheckCircle2, Star, Zap, Code2 } from 'lucide-react';
+import { Cpu, Server, Database, Sparkles, Terminal, Wrench, Layers, CheckCircle2, Star, Zap, Code2, Bot } from 'lucide-react';
 
 const Skills = () => {
   const { skillsCategory } = portfolioData;
@@ -14,7 +14,8 @@ const Skills = () => {
     'Databases & Storage': <Database className="w-4 h-4 text-blue-400" />,
     'AI & Integrations': <Sparkles className="w-4 h-4 text-blue-400" />,
     'Languages & Core CS': <Terminal className="w-4 h-4 text-blue-400" />,
-    'Tools & DevOps': <Wrench className="w-4 h-4 text-blue-400" />
+    'Tools & DevOps': <Wrench className="w-4 h-4 text-blue-400" />,
+    'AI Developer Tools': <Bot className="w-4 h-4 text-blue-400" />
   };
 
   const filteredCategories = activeCategory === 'All'
@@ -25,7 +26,7 @@ const Skills = () => {
     { name: "React.js & Next.js", tag: "Frontend Frameworks", icon: <Layers className="w-5 h-5 text-blue-400" /> },
     { name: "Node.js & Express", tag: "Backend Engine", icon: <Server className="w-5 h-5 text-blue-400" /> },
     { name: "MongoDB & Mongoose", tag: "NoSQL Database", icon: <Database className="w-5 h-5 text-blue-400" /> },
-    { name: "C++ (DSA 500+ Solved)", tag: "Algorithmic Mastery", icon: <Terminal className="w-5 h-5 text-blue-400" /> },
+    { name: "C++ (DSA 550+ Solved)", tag: "Algorithmic Mastery", icon: <Terminal className="w-5 h-5 text-blue-400" /> },
     { name: "OpenAI & Gemini AI", tag: "AI Integrations", icon: <Sparkles className="w-5 h-5 text-blue-400" /> },
     { name: "REST APIs & JWT", tag: "API & Security", icon: <Zap className="w-5 h-5 text-blue-400" /> }
   ];

@@ -8,7 +8,9 @@ const Achievements = () => {
 
   const icons = {
     'LeetCode': <LeetCodeIcon className="w-5 h-5 text-blue-400" />,
+    'LeetCode Contest': <LeetCodeIcon className="w-5 h-5 text-blue-400" />,
     'Love Babbar': <Award className="w-5 h-5 text-blue-400" />,
+    'GUVI-HCL': <Sparkles className="w-5 h-5 text-blue-400" />,
     'Hackathon Finalist': <Trophy className="w-5 h-5 text-blue-400" />,
     'KCCITM Voyagers': <Sparkles className="w-5 h-5 text-blue-400" />
   };

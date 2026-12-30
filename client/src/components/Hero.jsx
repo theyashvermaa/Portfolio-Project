@@ -100,7 +100,7 @@ const Hero = ({ onDownloadResume }) => {
 
             {/* Recruiter Focused Summary */}
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-              Computer Science undergraduate who has <strong className="text-white font-semibold">Architected and Shipped Full-Stack Web Applications</strong> using the <span className="text-blue-400 font-semibold">MERN Stack</span> and <span className="text-blue-400 font-semibold">Next.js</span>. Backed by <strong className="text-white font-semibold">500+ LeetCode problems</strong>, two hackathon deployments, and strong REST API & AI integration skills.
+              Computer Science undergraduate who has <strong className="text-white font-semibold">Architected and Shipped Full-Stack Web Applications</strong> using the <span className="text-blue-400 font-semibold">MERN Stack</span> and <span className="text-blue-400 font-semibold">Next.js</span>. Backed by <strong className="text-white font-semibold">550+ LeetCode problems</strong>, two hackathon deployments, and strong REST API & AI integration skills.
             </p>
 
             {/* Buttons */}
@@ -148,7 +148,7 @@ const Hero = ({ onDownloadResume }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-xl bg-[#181C26] hover:bg-[#002366] text-slate-300 hover:text-white border border-[#2A3447] hover:border-blue-500/60 transition-colors"
-                title="LeetCode Profile (500+ Solved)"
+                title="LeetCode Profile (550+ Solved)"
               >
                 <LeetCodeIcon className="w-4 h-4" />
               </a>
@@ -238,7 +238,7 @@ const Hero = ({ onDownloadResume }) => {
                     <div><span className="text-blue-400 font-semibold">const</span> <span className="text-white font-bold">engineer</span> = &#123;</div>
                     <div className="pl-4"><span className="text-slate-400">name:</span> <span className="text-[#FDF0D5]">"Yash Verma"</span>,</div>
                     <div className="pl-4"><span className="text-slate-400">stack:</span> [<span className="text-[#FDF0D5]">"MongoDB"</span>, <span className="text-[#FDF0D5]">"Express"</span>, <span className="text-[#FDF0D5]">"React"</span>, <span className="text-[#FDF0D5]">"Node"</span>],</div>
-                    <div className="pl-4"><span className="text-slate-400">leetcode:</span> <span className="text-blue-400 font-bold">500</span>,</div>
+                    <div className="pl-4"><span className="text-slate-400">leetcode:</span> <span className="text-blue-400 font-bold">"550+"</span>,</div>
                     <div className="pl-4"><span className="text-slate-400">status:</span> <span className="text-emerald-400 font-bold">"Ready for Hire"</span></div>
                     <div>&#125;;</div>
                   </div>
